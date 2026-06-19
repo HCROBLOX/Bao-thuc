@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Neon Clock</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="left">Sửa</div>
+
+<div class="right">
+<button id="addAlarm">＋</button>
+<button id="settingsBtn">⚙</button>
+</div>
+</header>
+
+<nav>
+<button class="tab active" data-tab="alarm">Báo thức</button>
+<button class="tab" data-tab="clock">Đồng hồ</button>
+<button class="tab" data-tab="stopwatch">Bấm giờ</button>
+<button class="tab" data-tab="timer">Hẹn giờ</button>
+</nav>
+
+<div id="alarm" class="page active">
+<div id="alarmList"></div>
+</div>
+
+<div id="clock" class="page">
+<div id="clockTime"></div>
+<div id="clockDate"></div>
+</div>
+
+<div id="stopwatch" class="page">
+<h1 id="swDisplay">00:00:00</h1>
+
+<button onclick="startSW()">Start</button>
+<button onclick="pauseSW()">Pause</button>
+<button onclick="resetSW()">Reset</button>
+
+<ul id="laps"></ul>
+</div>
+
+<div id="timer" class="page">
+
+<input id="timerMinutes" type="number" placeholder="Phút">
+
+<button onclick="startTimer()">Bắt đầu</button>
+
+<h1 id="timerDisplay">00:00</h1>
+
+</div>
+
+<div id="alarmModal" class="modal">
+<div class="modalBox">
+
+<h2>Thêm báo thức</h2>
+
+<input type="time" id="alarmTime">
+
+<input type="text"
+id="alarmLabel"
+placeholder="Tên báo thức">
+
+<select id="ringtoneSelect">
+<option value="sounds/alarm1.mp3">Classic</option>
+<option value="sounds/alarm2.mp3">Digital</option>
+<option value="sounds/alarm3.mp3">Morning</option>
+</select>
+
+<input
+type="file"
+id="ringtoneUpload"
+accept=".mp3,audio/*">
+
+<button onclick="saveAlarm()">
+Lưu
+</button>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+  </html>
